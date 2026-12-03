@@ -206,7 +206,7 @@ h2 { font-weight: 700; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -.02
 @keyframes spin { to { transform: rotate(1turn); } }
 
 /* ---------- static figures ---------- */
-.figure-stack { display: flex; flex-direction: column; gap: 10px; }
+.figure-stack { margin: 0; display: flex; flex-direction: column; gap: 10px; }
 .figure-stack img { width: 100%; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
 
 .video-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
@@ -216,6 +216,7 @@ h2 { font-weight: 700; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -.02
 .video-grid figcaption span { display: block; color: var(--muted); font-size: 13px; }
 
 /* ---------- method figure ---------- */
+.comparison-caption { color: var(--muted); font-size: 14px; line-height: 1.6; }
 .method-figure { margin: 0 0 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; overflow-x: auto; }
 .method-diagram { display: block; border-radius: 8px; overflow: hidden; background: #fff; }
 .method-diagram img { display: block; width: 100%; height: auto; }

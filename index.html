@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b0b10">
   <title>PartBloom</title>
-  <meta name="description" content="PartBloom: an LLM agent builds a part-level coarse proxy, and a diffusion model blooms it into a detailed, textured, part-level 3D asset.">
+  <meta name="description" content="PartBloom generates complete, textured 3D parts from a single image through agentic construction and part-preserving generative refinement.">
   <meta property="og:title" content="PartBloom: Structure First. Details Bloom.">
   <meta property="og:description" content="Part-level 3D generation from a single image with LLM agents and TRELLIS.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23d6457a'%3E%3Ccircle cx='16' cy='9' r='6'/%3E%3Ccircle cx='23' cy='16' r='6' opacity='.8'/%3E%3Ccircle cx='16' cy='23' r='6' opacity='.65'/%3E%3Ccircle cx='9' cy='16' r='6' opacity='.8'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3.2' fill='%23ffd166'/%3E%3C/svg%3E">
@@ -34,7 +34,7 @@
         <a href="#parts">Parts</a>
         <a href="#rigging">Rigging</a>
         <a href="#method">Method</a>
-        <a href="#start">Get started</a>
+        <a href="https://github.com/brain-labbb/PartBloom#readme">Get started</a>
         <a href="#citation">Citation</a>
       </div>
     </div>
@@ -66,11 +66,8 @@
         <a href="assets/video/PartBloom_promo.mp4?v=7">Watch the PartBloom teaser video</a>.
       </video>
       <p class="intro">
-        <strong>PartBloom</strong> is an open-source agentic framework for single-image 3D generation. An LLM agent
-        plans the object's functional parts and builds them as a coarse voxel proxy with explicit drawing tools.
-        A diffusion model (TRELLIS) then refines the proxy and decodes every part from one shared latent, so each part
-        comes out as its own detailed, textured mesh that fits the rest of the object. The agent stage is model-agnostic;
-        results here use Claude Opus 5.5, GPT-6-Astra and Gemini-4-Argon.
+        <strong>PartBloom</strong> generates complete, textured 3D parts from a single image.
+        An agent builds the structure, and a generative model adds detail while preserving part identity.
       </p>
     </section>
 
@@ -79,8 +76,7 @@
         <p class="eyebrow">Results</p>
         <h2>Comparison with Prior Methods</h2>
         <p class="lede">
-          14 single-image inputs across vehicles, mecha, creatures, statues, furniture, architecture and dioramas.
-          Click <b>Load 3D</b> to orbit any row. Switch between <b>textured</b>, <b>parts</b> and <b>clay</b> display, or pick which LLM drives PartBloom and Direct Blender. <b>⤢</b> opens the exploded view.
+          Compare 14 examples. Click <b>Load 3D</b> to explore each row, choose a display mode or agent LLM, and open <b>⤢</b> for an exploded view.
         </p>
       </div>
       <div class="toolbar-wrap"><div class="wrap toolbar" id="results-toolbar"></div></div>
@@ -91,23 +87,20 @@
       <p class="eyebrow">Parts</p>
       <h2>Native Part Decomposition</h2>
       <p class="lede">
-        PartBloom generates parts natively. Each part is split by function and independent motion, and small fixed
-        attachments stay with the part they belong to. For the two segmentation baselines, TRELLIS first generates
-        a 3D asset from the input image; SegviGen or PartLLM then splits that asset into parts. We label these pipelines
-        <b>TRELLIS + SegviGen</b> and <b>TRELLIS + PartLLM</b> (general granularity). Colors mark parts.
-        To explore our parts in 3D, use <b>Parts</b> mode or the exploded view above.
+        PartBloom generates complete parts organized by function and motion, including hidden interiors. Colors identify individual parts.
       </p>
-      <div class="figure-stack">
+      <figure class="figure-stack">
         <img src="assets/parts/parts_white_01.webp" alt="Part decomposition comparison, rows 1 to 5" loading="lazy">
         <img src="assets/parts/parts_white_02.webp" alt="Part decomposition comparison, rows 6 to 10" loading="lazy">
         <img src="assets/parts/parts_white_03.webp" alt="Part decomposition comparison, rows 11 to 14" loading="lazy">
-      </div>
+        <figcaption class="comparison-caption">Segmentation baselines apply SegviGen or PartLLM (general granularity) to TRELLIS-generated assets.</figcaption>
+      </figure>
     </section>
 
     <section id="rigging" class="wrap">
       <p class="eyebrow">Rigging</p>
       <h2>Rig-Ready Assets</h2>
-      <p class="lede">Each output part is a functional, independently moving piece, so the assets can be rigged and animated directly.</p>
+      <p class="lede">Functional part structure supports rigging and animation.</p>
       <div class="video-grid">
         <figure>
           <video src="assets/rigging/covered_wagon.mp4" autoplay muted loop playsinline preload="metadata"></video>
@@ -127,29 +120,29 @@
     <section id="method" class="wrap">
       <p class="eyebrow">Method</p>
       <h2>Framework Overview</h2>
-      <p class="lede">Structure first, detail blooms: an agent constructs complete semantic parts on a voxel canvas, then a pretrained 3D generative model refines their geometry and appearance while preserving part identity.</p>
+      <p class="lede">Structure first, detail blooms.</p>
       <figure class="method-figure">
         <a class="method-diagram" href="assets/method/PartBloom_pipeline.pdf" target="_blank" rel="noopener" aria-label="Open the full-resolution PartBloom pipeline PDF">
           <img src="assets/method/pipeline.webp" width="2800" height="790" loading="lazy" decoding="async" alt="PartBloom pipeline: an input image and optional part masks guide a pretrained image-to-3D shape reference; a visual-language agent plans, builds and inspects semantic parts with a revision loop; part-preserving generative refinement produces a shared 3D latent; fused decoding combines the whole surface, each part's geometry and part regions into assembled and exploded meshes.">
         </a>
-        <figcaption>A soft shape reference guides construction. Bloom preserves part identity during refinement, and fused decoding produces individual closed meshes in a common coordinate frame. Select the diagram to open the full-resolution PDF.</figcaption>
+        <figcaption>From a single image to complete, textured 3D parts. Click to view the full-resolution PDF.</figcaption>
       </figure>
       <div class="method-notes">
         <div>
-          <h3>Generative shape reference</h3>
-          <p>A pretrained image-to-3D model supplies coarse occupancy and rendered views to guide scale, proportions and depth. This is a soft reference: the agent can depart from it to match the image and construct hidden geometry.</p>
+          <h3>Shape reference</h3>
+          <p>A pretrained image-to-3D model provides a soft reference for shape and proportions.</p>
         </div>
         <div>
-          <h3>Agentic part construction</h3>
-          <p>A <b>Planner</b> defines semantic parts, their hierarchy, motion and complete spatial extents. A <b>Builder</b> constructs them on a shared 64³ voxel canvas with programmable primitives and reference operations. A <b>Reviewer</b> inspects rendered feedback and requests repairs, including functional interiors and hidden structure. Optional part masks constrain the agent.</p>
+          <h3>Agentic construction</h3>
+          <p>An agent plans, builds and reviews complete semantic parts, including hidden interiors.</p>
         </div>
         <div>
-          <h3>Part-preserving generative refinement</h3>
-          <p>Bloom partially re-noises the voxel structure and refines it with image guidance. Part protection restores small parts and interior structure that the prior may erode; label propagation assigns new voxels to parts. One shared structured latent keeps geometry and appearance consistent across part boundaries.</p>
+          <h3>Part-preserving refinement</h3>
+          <p>Bloom adds geometric detail while preserving part identity and structure.</p>
         </div>
         <div>
-          <h3>Fused part decoding</h3>
-          <p>Fused decoding combines the whole-object surface, each part's own geometry and its spatial region to produce a closed mesh per part, including hidden and contact surfaces. The Reviewer selects a candidate, and a shared texture atlas baked from Gaussian renders is split across the part meshes.</p>
+          <h3>Fused decoding</h3>
+          <p>Shared surfaces and part geometry are fused into separate, closed, textured meshes.</p>
         </div>
       </div>
     </section>
