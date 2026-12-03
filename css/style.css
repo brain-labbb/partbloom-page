@@ -217,7 +217,10 @@ h2 { font-weight: 700; font-size: clamp(24px, 3.4vw, 32px); letter-spacing: -.02
 
 /* ---------- method figure ---------- */
 .method-figure { margin: 0 0 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; overflow-x: auto; }
-.method-figure svg { display: block; width: 100%; min-width: 760px; height: auto; font-family: var(--sans); }
+.method-diagram { display: block; border-radius: 8px; overflow: hidden; background: #fff; }
+.method-diagram img { display: block; width: 100%; height: auto; }
+.method-diagram:focus-visible { outline: 3px solid var(--text); outline-offset: 4px; }
+.method-figure figcaption { margin: 12px 4px 2px; color: var(--muted); font-size: 14px; line-height: 1.6; }
 .m-stage { stroke-width: 1; }
 .m-stage.s1 { fill: var(--accent-2-soft); stroke: rgba(96, 165, 250, .38); }
 .m-stage.s2 { fill: var(--accent-soft); stroke: rgba(244, 114, 182, .38); }
