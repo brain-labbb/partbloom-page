@@ -100,7 +100,7 @@
     <section id="rigging" class="wrap">
       <p class="eyebrow">Rigging</p>
       <h2>Rig-Ready Assets</h2>
-      <p class="lede">Functional part structure supports rigging and animation.</p>
+      <p class="lede">PartBloom produces separate meshes organized by function and motion, providing a natural structure for rigging and animation.</p>
       <div class="video-grid">
         <figure>
           <video src="assets/rigging/covered_wagon.mp4" autoplay muted loop playsinline preload="metadata"></video>
@@ -130,19 +130,19 @@
       <div class="method-notes">
         <div>
           <h3>Shape reference</h3>
-          <p>A pretrained image-to-3D model provides a soft reference for shape and proportions.</p>
+          <p>A pretrained image-to-3D model provides a soft reference for shape and proportions. The agent uses its occupancy and rendered views to guide the construction of complete parts.</p>
         </div>
         <div>
           <h3>Agentic construction</h3>
-          <p>An agent plans, builds and reviews complete semantic parts, including hidden interiors.</p>
+          <p>A <b>Planner</b>, <b>Builder</b> and <b>Reviewer</b> work together to construct semantic parts on a shared voxel canvas. Rendered feedback guides revisions, including hidden geometry and functional interiors such as drawer boxes.</p>
         </div>
         <div>
           <h3>Part-preserving refinement</h3>
-          <p>Bloom adds geometric detail while preserving part identity and structure.</p>
+          <p>Bloom refines the voxel structure with image guidance while preserving part identity, small parts and interior geometry. A shared structured latent keeps geometry and appearance consistent across parts.</p>
         </div>
         <div>
           <h3>Fused decoding</h3>
-          <p>Shared surfaces and part geometry are fused into separate, closed, textured meshes.</p>
+          <p>Fused decoding combines the whole-object surface, each part's geometry and its spatial region into an independent closed mesh. Hidden and contact surfaces complete each part, and a shared texture atlas keeps appearance consistent across the assembly.</p>
         </div>
       </div>
     </section>
